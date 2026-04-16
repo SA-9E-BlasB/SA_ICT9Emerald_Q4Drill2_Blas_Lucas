@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q4 Drill 2</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      box-sizing: border-box; /* base */
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: #fff7ef;
+      background:
+        radial-gradient(circle at 10% 15%, rgba(255, 205, 120, 0.28), transparent 18%),
+        radial-gradient(circle at 82% 82%, rgba(255, 129, 57, 0.26), transparent 20%),
+        linear-gradient(135deg, #4d1708, #7a2408, #b23a07, #e86b11);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      overflow-x: hidden;
+    }
+
+    .glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(18px); /* soft bg */
+      opacity: 0.24;
+      z-index: 0;
+    }
+
+    .g1 {
+      width: 230px;
+      height: 230px;
+      background: #ffd27b;
+      top: 30px;
+      left: -50px;
+    }
+
+    .g2 {
+      width: 210px;
+      height: 210px;
+      background: #ff944d;
+      bottom: 30px;
+      right: -20px;
+    }
+
+    .g3 {
+      width: 140px;
+      height: 140px;
+      background: #fff0b1;
+      bottom: 90px;
+      left: 80px;
+    }
+
+    .main-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 980px;
+      border-radius: 30px;
+      padding: 28px;
+      background: rgba(38, 15, 7, 0.82);
+      border: 1px solid rgba(255, 220, 180, 0.16);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(8px);
+    }
+
+    .title-top {
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffd39a;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .page-title {
+      font-size: 2.2rem;
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .subtext {
+      color: #ffe2c1;
+      font-size: 0.98rem;
+      margin-bottom: 0;
+    }
+
+    .logo-box {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      padding: 10px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffbe66, #ff7f32);
+      box-shadow: inset 0 0 0 4px rgba(255, 246, 230, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .panel {
+      background: rgba(255, 243, 232, 0.08);
+      border: 1px solid rgba(255, 227, 196, 0.12);
+      border-radius: 26px;
+      padding: 24px;
+      height: 100%;
+    }
+
+    .panel-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .mini-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .note-toggle {
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 0.95rem;
+      padding: 0;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .note-box {
+      display: none; /* hidden first */
+      color: #ffe5c7;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .form-label {
+      color: #ffffff !important;
+    }
+
+    .custom-input {
+      background: #fff4e8;
+      border: none;
+      border-radius: 16px;
+      min-height: 48px;
+      color: #5b210b;
+    }
+
+    .custom-input:focus {
+      box-shadow: 0 0 0 0.25rem rgba(255, 183, 77, 0.25);
+      background: #fff4e8;
+      color: #5b210b;
+    }
+
+    .check-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #ffcc64, #ff8b2e);
+      color: #4e1906;
+      font-weight: 700;
+    }
+
+    .check-btn:hover {
+      opacity: 0.95;
+    }
+
+    .result-box {
+      margin-top: 18px;
+      min-height: 150px;
+      border-radius: 22px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255, 198, 128, 0.16), rgba(255, 255, 255, 0.05));
+      border: 1px solid rgba(255, 227, 196, 0.12);
+    }
+
+    .result-box h4 {
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .result-box p {
+      margin-bottom: 8px;
+      color: #fff2e2;
+    }
+
+    .guide-table {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    .table {
+      margin-bottom: 0;
+      color: #fff5ec;
+    }
+
+    .table > :not(caption) > * > * {
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff4e9;
+      border-color: rgba(255, 228, 197, 0.08);
+      vertical-align: middle;
+    }
+
+    .table thead th {
+      background: rgba(255, 201, 137, 0.16);
+      font-weight: 700;
+    }
+
+    .formula-box {
+      margin-top: 16px;
+      border-radius: 18px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffe8cf;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .formula-line {
+      font-weight: 700;
+      color: #ffd39a;
+    }
+
+    .refs {
+      margin-top: 18px;
+      font-size: 0.92rem;
+      color: #ffe8cf;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .refs a {
+      color: #ffd39a;
+      text-decoration: none;
+    }
+
+    .refs a:hover {
+      text-decoration: underline;
+    }
+
+    .status-warm { color: #ffd88a; }
+    .status-hot { color: #ffc16e; }
+    .status-very-hot { color: #ff9b62; }
+    .status-danger { color: #ff7b7b; }
+
+    @media (max-width: 768px) {
+      .page-title {
+        font-size: 1.8rem;
+      }
+
+      .main-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <div class="glow g3"></div>
+
+  <div class="main-card">
+    <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-4">
+      <div>
+        <div class="title-top">ICT 9 DRILL #2</div>
+        <h1 class="page-title">Heat Index Checker</h1>
+        <p class="subtext">Lucas Blas | 9-Emerald | SA Campus</p>
+      </div>
+
+      <div class="logo-box">
+        <img
+          alt="heat logo"
+          src="https://cdn.pixabay.com/photo/2022/03/21/07/02/fire-7082466_1280.png"
+        />
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <section class="panel">
+          <h2 class="mini-title">Check Heat Index</h2>
+
+          <p class="mb-2" style="color: #ffe5c7; font-size: 0.92rem;">
+            enter the temperature and humidity, then click check to view the computed heat index and status.
+          </p>
+
+          <button class="note-toggle" type="button" onclick="toggleNote()">▼ note</button>
+
+          <div class="note-box" id="noteBox">
+            enter the temperature in °c and humidity in %. then click check to see the heat index and its status.
+          </div>
+
+          <label class="form-label">Temperature in °C</label>
+          <input type="number" class="form-control custom-input mb-3" id="tempInput" placeholder="example: 30" />
+
+          <label class="form-label">Humidity in %</label>
+          <input type="number" class="form-control custom-input mb-3" id="humidityInput" placeholder="example: 70" />
+
+          <button class="btn check-btn" onclick="checkHeatIndex()">Check</button>
+
+          <div class="result-box" id="resultBox">
+            <h4>Result</h4>
+            <p>Type your values, then click the button.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-lg-6">
+        <section class="panel">
+          <h2 class="mini-title">Classification Guide</h2>
+
+          <p class="mb-3" style="color: #ffe5c7; font-size: 0.92rem;">
+            use this guide to understand if the result feels comfortable, hot, or dangerous.
+          </p>
+
+          <div class="guide-table">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Temperature</th>
+                  <th>Humidity</th>
+                  <th>Heat Index Range</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>20 - 24 °C</td>
+                  <td>30 - 50 %</td>
+                  <td>≤ 27 °C</td>
+                  <td>Comfortable / Cool</td>
+                </tr>
+                <tr>
+                  <td>25 - 27 °C</td>
+                  <td>40 - 60 %</td>
+                  <td>28 - 32 °C</td>
+                  <td class="status-warm">Warm</td>
+                </tr>
+                <tr>
+                  <td>28 - 31 °C</td>
+                  <td>50 - 70 %</td>
+                  <td>33 - 37 °C</td>
+                  <td class="status-hot">Hot</td>
+                </tr>
+                <tr>
+                  <td>32 - 35 °C</td>
+                  <td>60 - 80 %</td>
+                  <td>38 - 41 °C</td>
+                  <td class="status-very-hot">Very Hot / Caution</td>
+                </tr>
+                <tr>
+                  <td>36+ °C</td>
+                  <td>70 - 100 %</td>
+                  <td>≥ 42 °C</td>
+                  <td class="status-danger">Extreme Heat / Danger</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="formula-box">
+            <div class="formula-line">Heat Index = temperature + (0.33 × humidity) - 4</div>
+            this page follows the formula and table shown in your instruction sheet.
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="refs">
+      References:
+      <a href="https://forum.freecodecamp.org/t/heat-index-function-for-java-script/139645/3" target="_blank">Free Code Camp</a>
+      <a href="https://www.weather.gov/safety/heat-index" target="_blank">NOAA heat index</a>
+    </div>
+  </div>
+
+  <script>
+    function toggleNote() {
+      const noteBox = document.getElementById("noteBox");
+
+      // show or hide
+      if (noteBox.style.display === "block") {
+        noteBox.style.display = "none";
+      } else {
+        noteBox.style.display = "block";
+      }
+    }
+
+    function checkHeatIndex() {
+      const temp = Number(document.getElementById("tempInput").value);
+      const humidity = Number(document.getElementById("humidityInput").value);
+      const resultBox = document.getElementById("resultBox");
+
+      let heatIndex = 0;
+      let status = "";
+
+      // basic checks
+      if (
+        document.getElementById("tempInput").value === "" ||
+        document.getElementById("humidityInput").value === ""
+      ) {
+        resultBox.innerHTML = `
+          <h4>Result</h4>
+          <p>please enter both temperature and humidity.</p>
+        `;
+        return;
+      }
+
+      // range checks
+      if (humidity < 0 || humidity > 100) {
+        resultBox.innerHTML = `
+          <h4>Result</h4>
+          <p>humidity must be from 0 to 100 only.</p>
+        `;
+        return;
+      }
+
+      // formula from guide
+      heatIndex = temp + (0.33 * humidity) - 4;
+
+      // status check
+      if (heatIndex <= 27) {
+        status = "Comfortable / Cool";
+      } else if (heatIndex <= 32) {
+        status = "Warm";
+      } else if (heatIndex <= 37) {
+        status = "Hot";
+      } else if (heatIndex <= 41) {
+        status = "Very Hot / Caution";
+      } else {
+        status = "Extreme Heat / Danger";
+      }
+
+      // show output
+      resultBox.innerHTML = `
+        <h4>Result</h4>
+        <p><strong>Temperature:</strong> ${temp} °C</p>
+        <p><strong>Humidity:</strong> ${humidity} %</p>
+        <p><strong>Heat Index:</strong> ${heatIndex.toFixed(2)} °C</p>
+        <p><strong>Status:</strong> ${status}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
